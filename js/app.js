@@ -163,7 +163,7 @@
   const repo = repoParts(cfg.repository) || (user ? repoParts(user + '/' + (!project || project === 'index.html' ? host : project)) : null);
   if (http && !repo) label = 'Для сайта пока не подключён каталог сборок.';
   select(chosen);
-  if (!http || !repo) return;
+  if (!http || !repo || records.size === versions.length) return;
   const releaseBase = 'https://github.com/' + repo.join('/') + '/releases';
   all.hidden = false; all.href = releaseBase;
   label = 'Проверяем опубликованные сборки…'; select(chosen);
