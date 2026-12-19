@@ -1,2 +1,2 @@
-# simplevoice-
+# simplevoice+
 Simple Voice+ 
