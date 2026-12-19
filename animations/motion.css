@@ -1,0 +1,27 @@
+/* Small composited transitions; decorative canvas motion is in visual.js. */
+@keyframes rise { from { transform: translateY(6px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes reveal { from { transform: translateY(-3px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes veil { from { opacity: 0 } to { opacity: 1 } }
+.hero-text, .visual { animation: rise .32s ease-out both }
+.visual { animation-delay: .03s }
+button, a, .icon { transition: color .16s, background-color .18s, border-color .18s, transform .2s, box-shadow .2s }
+.select[aria-expanded=true] .chevron { transform: rotate(180deg) }
+.version-menu:not([hidden]) { animation: reveal .16s ease-out }
+.version-menu.closing:not([hidden]) { animation: reveal .13s ease-in reverse both }
+dialog[open] { animation: rise .20s ease-out }
+dialog[open]::backdrop { animation: veil .18s ease-out }
+dialog[open].closing { animation: rise .14s ease-in reverse both }
+dialog[open].closing::backdrop { animation: veil .14s ease-in reverse both }
+@media (hover: hover) {
+  #guide:hover, #all:hover { color: var(--mint) }
+  #guide:hover .icon { transform: translateX(3px) }
+  .close:hover { background: #234641; color: #e1ffed; border-color: #91c7b6 }
+  .close:hover .icon { transform: rotate(90deg) }
+  .download:not([aria-disabled=true]):hover { background: #bbf6df; box-shadow: 0 5px 18px #76d9b220; transform: translateY(-1px) }
+  .download:not([aria-disabled=true]):hover .icon { transform: translateY(2px) }
+  .readout:hover .icon { transform: translateY(-1.5px) rotate(-5deg) }
+}
+button:active:not(:disabled), .download:not([aria-disabled=true]):active { transform: scale(.985) }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}
