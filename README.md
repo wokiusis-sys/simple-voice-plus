@@ -1,5 +1,3 @@
-[![Simple Voice Plus - дополнение для Simple Voice Chat](assets/readme-banner.svg)](https://wokiusis-sys.github.io/simple-voice-plus/)
-
 # Simple Voice Plus
 
 **Настраивай громкость игроков прямо в игре и сразу видь, кто говорит.**
