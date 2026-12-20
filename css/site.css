@@ -202,32 +202,3 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
   .wave-stage { height: 106px }
   .emblem { width: 74px }
 }
-
-/* A quiet download indicator that remains visible if the service is unreachable. */
-.download-counter {
-  position: fixed;
-  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
-  inset-block-end: max(14px, env(safe-area-inset-bottom, 0px));
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  padding: .38rem .63rem;
-  border: 1px solid #6ab29d40;
-  border-radius: 999px;
-  background: #12282eee;
-  color: #b7cfca;
-  font-size: .75rem;
-  line-height: 1.35;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 3px 12px #07141b45;
-  pointer-events: none;
-}
-.download-counter .icon { width: .87rem; height: .87rem; color: #93cbb9; flex: none; }
-.counter-value { color: #a9eed7; font-weight: 650; }
-.download-counter:not([data-state="live"]) .counter-value { color: #b7cfca; font-weight: 500; }
-@media (max-width: 720px), (max-height: 530px) {
-  .download-counter { inset-inline-end: max(10px, env(safe-area-inset-right, 0px)); inset-block-end: max(8px, env(safe-area-inset-bottom, 0px)); }
-  body main { padding-bottom: 32px; }
-}
