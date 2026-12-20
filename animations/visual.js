@@ -1,4 +1,3 @@
-/* One time-based loop for the pixel equalizer and the snow inside the download card. */
 (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,7 +50,6 @@
     c.globalAlpha = 1;
   }
 
-  // Draw three small sprites once. Canvas itself is clipped to the release card.
   function sprites() {
     const create = paint => {
       const img = document.createElement('canvas');

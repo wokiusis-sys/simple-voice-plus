@@ -15,11 +15,10 @@
   let label = 'Локальный просмотр. Файлы мода не включены в этот архив.';
   let menuTimer = 0, dialogTimer = 0, typeTimer = 0, typed = '', opener;
   const getCached = () => { try { return localStorage.getItem('svp.minecraft'); } catch { return null; } };
-  const setCached = v => { try { localStorage.setItem('svp.minecraft', v); } catch { /* Optional on file://. */ } };
+  const setCached = v => { try { localStorage.setItem('svp.minecraft', v); } catch { } };
   const cached = getCached();
   let chosen = versionSet.has(cached) ? cached : versions[0];
 
-  // This trusted, opt-in manifest is for local files alongside the HTML, never remote URLs.
   for (const [mc, path] of Object.entries(cfg.localFiles || {})) {
     if (versionSet.has(mc) && typeof path === 'string' && path.length <= 240 &&
         /^(?:[\w.-]+\/)*[\w.-]+\.jar$/i.test(path) && !path.includes('..') && !path.split('/').includes('.')) {
@@ -67,7 +66,6 @@
   }
   function ensureMenuSpace() {
     if (!expanded()) return;
-    // Use the unanimated height so menu reveal cannot move the layout.
     const trigger = game.getBoundingClientRect();
     const bottom = trigger.bottom + 6 + menu.offsetHeight;
     const needed = Math.max(0, bottom + 12 - viewportPage.getBoundingClientRect().bottom);
@@ -104,7 +102,6 @@
   menu.addEventListener('keydown', e => {
     if (!expanded()) return;
     if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); return; }
-    // Return focus to the trigger first; do not prevent default Tab / Shift+Tab.
     if (e.key === 'Tab') { closeMenu(true, true); return; }
     const keys = { ArrowDown: activeIdx() + 1, ArrowUp: activeIdx() - 1, Home: 0, End: opts.length - 1 };
     if (Object.prototype.hasOwnProperty.call(keys, e.key)) { e.preventDefault(); focusOpt(keys[e.key]); return; }

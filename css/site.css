@@ -1,4 +1,3 @@
-/* Mint — layout, colors, and controls. Motion is in animations/motion.css. */
 :root {
   color-scheme: dark;
   --bg: #0b1c25;
@@ -65,7 +64,6 @@ main { width: 100%; padding-block: clamp(29px, 5vh, 68px) }
 .emblem {
   position: relative; display: block; width: clamp(98px, 10.1vw, 141px); height: auto;
   aspect-ratio: 1; image-rendering: pixelated; transform: translateX(1.53%);
-  /* Mask only the original image's outer matte, tracing the pixel tile. */
   clip-path: polygon(
     14.8% 5.1%, 82.14% 5.1%, 82.14% 8.16%, 87.76% 8.16%, 87.76% 10.71%,
     90.82% 10.71%, 90.82% 16.33%, 93.37% 16.33%, 93.37% 83.67%,
