@@ -32,7 +32,7 @@
 ---
 
 <p align="center">
-  <img src="assets/skol-dev.svg" alt="Разработано SKOL DEV" width="620">
+  <a href="https://t.me/skoldev"><img src="assets/skol-dev.png" alt="Разработано SKOL DEV" width="500"></a>
 </p>
 
 <p align="center">
