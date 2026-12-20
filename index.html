@@ -6,8 +6,8 @@
   <meta name="description" content="Simple Voice Plus — дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
   <title>Simple Voice Plus · Скачать мод</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="animations/motion.css">
-  <script defer src="js/releases.js"></script><script defer src="js/app.js"></script>
+  <link rel="stylesheet" href="css/site.css?v=171"><link rel="stylesheet" href="animations/motion.css">
+  <script defer src="js/releases.js?v=171"></script><script defer src="js/app.js?v=171"></script>
   <script defer src="animations/wave-frames.js"></script><script defer src="animations/visual.js"></script>
 </head>
 <body>
@@ -38,7 +38,9 @@
             <div class="picker"><button id="game" class="control select" type="button" aria-haspopup="listbox" aria-controls="choices" aria-expanded="false" aria-labelledby="caption value"><span id="value">26.3</span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
               <div id="choices" class="version-menu" role="listbox" aria-labelledby="caption" hidden></div></div></div>
           <div class="field"><span class="field-label">Загрузчик</span><span class="control readout"><svg class="icon"><use href="#i-fabric"/></svg> Fabric</span></div>
-          <div class="field"><span class="field-label">Версия мода</span><span class="control readout"><svg class="icon"><use href="#i-version"/></svg> 1.7.0</span></div>
+          <div class="field"><span id="mod-caption" class="field-label">Версия мода</span>
+            <div class="picker"><button id="mod" class="control select" type="button" aria-haspopup="listbox" aria-controls="mod-choices" aria-expanded="false" aria-labelledby="mod-caption mod-value"><span id="mod-value">1.7.1</span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+              <div id="mod-choices" class="version-menu" role="listbox" aria-labelledby="mod-caption" hidden></div></div></div>
           <a id="download" class="control download" aria-disabled="true" aria-describedby="note"><svg class="icon"><use href="#i-down"/></svg><span>Скачать</span></a>
         </div>
         <div class="release-foot"><span id="note" role="status">Загрузка списка сборок…</span><a id="all" hidden>Все релизы <span aria-hidden="true">↗</span></a></div>
@@ -51,7 +53,7 @@
     <div class="dialog-heading"><div><p class="kicker">SIMPLE VOICE PLUS</p><h2 id="guide-title">Установка</h2></div>
       <button class="close" type="button" aria-label="Закрыть инструкцию"><svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>
     <ol class="steps"><li><div><h3>Подготовь Minecraft</h3><p>Запусти игру с Fabric и установи Simple Voice Chat для своей версии Minecraft.</p></div></li>
-    <li><div><h3>Выбери сборку</h3><p>На этой странице укажи ту же версию Minecraft и скачай Simple Voice Plus.</p></div></li>
+    <li><div><h3>Выбери сборку</h3><p>На этой странице выбери версию Simple Voice Plus и укажи свою версию Minecraft.</p></div></li>
     <li><div><h3>Установи дополнение</h3><p>Помести файл <code>.jar</code> в папку <code>mods</code> рядом с Simple Voice Chat и перезапусти игру.</p></div></li></ol></div>
   </dialog>
 </body></html>
