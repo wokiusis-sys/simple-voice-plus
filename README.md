@@ -1,3 +1,5 @@
+[![Пиксельный микрофон и звуковая волна Simple Voice Plus](assets/simple-voice-plus-original.svg)](https://wokiusis-sys.github.io/simple-voice-plus/)
+
 # Simple Voice Plus
 
 **Настраивай громкость игроков прямо в игре и сразу видь, кто говорит.**
