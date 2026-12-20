@@ -209,31 +209,36 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
 }
 .changelog::-webkit-scrollbar { display: none }
 .changelog .dialog-body { padding: clamp(17px, 4vw, 29px) }
-.history-picker { margin: 18px 0 }
-.history-picker summary { list-style: none }
+.history-picker { margin: 14px 0 17px }
+.history-picker summary {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  min-height: 36px; padding: 7px 0; list-style: none;
+  color: #b7cecf; cursor: pointer; font-size: 13px;
+}
 .history-picker summary::-webkit-details-marker { display: none }
-.history-picker summary strong { color: var(--mint); margin-left: 4px }
-.history-picker[open] summary .chevron { transform: rotate(180deg) }
-.history-menu { margin-top: 6px; padding: 9px; border: 1px solid #45696b; border-radius: 12px; background: #10262f }
-.history-menu .field-label { margin: 1px 3px 4px }
+.history-picker summary strong { color: var(--mint); text-decoration: underline; text-underline-offset: 3px }
+.history-menu {
+  margin-top: 3px; padding: 5px; border: 1px solid #3c5a60;
+  border-radius: 11px; background: #10262f;
+}
 .history-search {
-  width: 100%; min-height: 40px; padding: 7px 10px;
-  color: var(--ink); background: #162e37; border: 1px solid #41626b; border-radius: 8px; font: inherit;
+  width: 100%; min-height: 38px; padding: 6px 9px;
+  color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px solid #3c5a60; border-radius: 0; font: inherit;
 }
 .history-search::placeholder { color: #a2bfc1; opacity: 1 }
-.history-list { list-style: none; margin: 7px 0; padding: 0 }
+.history-search::-webkit-search-cancel-button { display: none }
+.history-list {
+  list-style: none; margin: 4px 0 0; padding: 0; max-height: min(218px, 35vh);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.history-list::-webkit-scrollbar { display: none }
 .history-list button {
-  display: flex; align-items: center; justify-content: space-between; gap: 7px;
-  width: 100%; min-height: 38px; padding: 5px 8px; border-radius: 7px;
-  background: transparent; color: var(--ink); font: inherit; text-align: left;
+  display: block; width: 100%; min-height: 38px; padding: 5px 9px;
+  border-radius: 7px; background: transparent; color: var(--ink); font: inherit; text-align: left;
 }
 .history-list button[aria-current="true"] { background: #234541; color: #e0fff0 }
-.history-list small, .history-pages { color: #aed6cb; font-size: 11px }
-.history-pages { display: flex; justify-content: space-between; align-items: center; gap: 6px; text-align: center }
-.history-pages button {
-  min-height: 36px; padding: 6px; color: #d3ebe6; font: inherit; font-weight: 650;
-}
-.history-pages button:disabled { opacity: .38; cursor: default }
+.history-empty { margin: 0; padding: 7px 9px; color: #a2bfc1; font-size: 13px }
 .history-picker :is(summary, button, input):focus-visible { outline: 2px solid var(--mint); outline-offset: -2px }
 .notes-download[hidden] { display: none }
 .notes-download .icon { width: 15px; height: 15px; flex: none }

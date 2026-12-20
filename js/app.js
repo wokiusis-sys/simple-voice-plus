@@ -218,16 +218,14 @@
 
   const changelog = id('changelog');
   const picker = id('history-picker'), summary = id('history-summary'), search = id('history-search');
-  const list = id('history-list'), count = id('history-count');
-  const prev = id('history-prev'), next = id('history-next');
+  const list = id('history-list'), empty = id('history-empty');
   const title = id('history-title'), content = id('history-content'), action = id('history-download');
   const compareVersions = new Intl.Collator('en', { numeric: true });
   const readNotes = Array.isArray(window.SVPChangelog) ? window.SVPChangelog : [];
   const archive = [...new Map(readNotes.filter(entry => validVersion(entry?.version) &&
     typeof entry.title === 'string').map(entry => [entry.version, entry])).values()]
     .sort((a, b) => compareVersions.compare(b.version, a.version));
-  const pageSize = 6;
-  let active, page = 0;
+  let active, options = [];
   const notes = bindDialog(changelog, () => summary);
 
   function showEntry(entry) {
@@ -261,18 +259,13 @@
     const query = search.value.toLowerCase().trim();
     const matches = query ? archive.filter(entry =>
       entry.version.includes(query) || entry.title.toLowerCase().includes(query)) : archive;
-    const pages = Math.ceil(matches.length / pageSize);
-    page = Math.max(0, Math.min(page, pages - 1));
-    const rows = matches.slice(page * pageSize, (page + 1) * pageSize).map(entry => {
+    const rows = document.createDocumentFragment();
+    options = matches.map((entry, i) => {
       const row = document.createElement('li'), button = document.createElement('button');
       button.type = 'button';
+      button.tabIndex = i === 0 ? 0 : -1;
       button.textContent = entry.version;
       if (entry === active) button.setAttribute('aria-current', 'true');
-      if (entry === archive[0]) {
-        const badge = document.createElement('small');
-        badge.textContent = 'Последняя';
-        button.append(badge);
-      }
       button.addEventListener('click', () => {
         showEntry(entry);
         picker.open = false;
@@ -280,26 +273,44 @@
         changelog.scrollTop = 0;
       });
       row.append(button);
-      return row;
+      rows.append(row);
+      return button;
     });
-    list.replaceChildren(...rows);
-    count.textContent = pages ? `${page + 1} / ${pages} · всего ${matches.length}` : 'Ничего не найдено';
-    prev.disabled = page === 0;
-    next.disabled = page + 1 >= pages;
+    list.replaceChildren(rows);
+    list.scrollTop = 0;
+    empty.hidden = options.length > 0;
   }
-  search.addEventListener('input', () => { page = 0; renderHistory(); });
-  prev.addEventListener('click', () => {
-    page--; renderHistory();
-    if (prev.disabled) (next.disabled ? search : next).focus();
+  function focusResult(i) {
+    const button = options[i];
+    if (!button) return;
+    const tabbable = list.querySelector('[tabindex="0"]');
+    if (tabbable) tabbable.tabIndex = -1;
+    button.tabIndex = 0;
+    button.focus();
+  }
+  search.addEventListener('input', renderHistory);
+  search.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' || !options.length) return;
+    e.preventDefault();
+    focusResult(0);
   });
-  next.addEventListener('click', () => {
-    page++; renderHistory();
-    if (next.disabled) (prev.disabled ? search : prev).focus();
+  list.addEventListener('keydown', e => {
+    const i = options.indexOf(document.activeElement);
+    const target = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: options.length - 1 };
+    if (i < 0 || !Object.prototype.hasOwnProperty.call(target, e.key)) return;
+    e.preventDefault();
+    if (e.key === 'ArrowUp' && i === 0) search.focus();
+    else focusResult(Math.max(0, Math.min(options.length - 1, target[e.key])));
+  });
+  picker.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !picker.open) return;
+    e.preventDefault();
+    picker.open = false;
+    summary.focus();
   });
   picker.addEventListener('toggle', () => {
     if (!picker.open) return;
     search.value = '';
-    page = Math.max(0, Math.floor(archive.indexOf(active) / pageSize));
     renderHistory();
   });
   id('updates').disabled = !archive.length;

@@ -6,8 +6,8 @@
   <meta name="description" content="Simple Voice Plus - дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
   <title>Simple Voice Plus · Скачать мод</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="css/site.css?v=171-history"><link rel="stylesheet" href="animations/motion.css?v=171-history">
-  <script defer src="js/releases.js?v=171"></script><script defer src="js/changelog.js?v=171-history"></script><script defer src="js/app.js?v=171-history"></script>
+  <link rel="stylesheet" href="css/site.css?v=171-clean"><link rel="stylesheet" href="animations/motion.css?v=171-history">
+  <script defer src="js/releases.js?v=171"></script><script defer src="js/changelog.js?v=171-history"></script><script defer src="js/app.js?v=171-clean"></script>
   <script defer src="animations/wave-frames.js"></script><script defer src="animations/visual.js"></script>
 </head>
 <body>
@@ -65,16 +65,11 @@
       <button class="close" type="button" aria-label="Закрыть обновления"><svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
     </div>
     <details class="history-picker" id="history-picker">
-      <summary class="control select" id="history-summary"><span>Версия <strong id="history-version"></strong></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary id="history-summary">Версия <strong id="history-version"></strong></summary>
       <div class="history-menu">
-        <label for="history-search" class="field-label">Найти версию</label>
-        <input id="history-search" class="history-search" type="search" placeholder="Например, 1.7.1" autocomplete="off" spellcheck="false">
-        <ul class="history-list" id="history-list" aria-label="Результаты поиска"></ul>
-        <div class="history-pages">
-          <button type="button" id="history-prev">Назад</button>
-          <span id="history-count" role="status"></span>
-          <button type="button" id="history-next">Дальше</button>
-        </div>
+        <input id="history-search" class="history-search" type="search" aria-label="Найти версию" placeholder="Найти версию" autocomplete="off" spellcheck="false">
+        <ul class="history-list" id="history-list" aria-label="Версии"></ul>
+        <p id="history-empty" class="history-empty" role="status" hidden>Версия не найдена</p>
       </div>
     </details>
     <section class="release-notes" id="history-notes" aria-labelledby="history-title">
