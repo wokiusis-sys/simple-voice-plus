@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1c25">
-  <meta name="description" content="Simple Voice Plus — дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
+  <meta name="description" content="Simple Voice Plus - дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
   <title>Simple Voice Plus · Скачать мод</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="css/site.css?v=171"><link rel="stylesheet" href="animations/motion.css">
-  <script defer src="js/releases.js?v=171"></script><script defer src="js/app.js?v=171"></script>
+  <link rel="stylesheet" href="css/site.css?v=171-notes"><link rel="stylesheet" href="animations/motion.css">
+  <script defer src="js/releases.js?v=171"></script><script defer src="js/app.js?v=171-notes"></script>
   <script defer src="animations/wave-frames.js"></script><script defer src="animations/visual.js"></script>
 </head>
 <body>
@@ -46,7 +46,8 @@
         <div class="release-foot"><span id="note" role="status">Загрузка списка сборок…</span><a id="all" hidden>Все релизы <span aria-hidden="true">↗</span></a></div>
         <noscript>Для выбора версии включите JavaScript в браузере.</noscript>
       </article>
-      <div class="help-row"><button type="button" id="guide" data-guide>Как установить мод? <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      <div class="help-row"><button type="button" id="guide" data-guide>Как установить мод? <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <div class="updates-row"><button type="button" id="updates" aria-haspopup="dialog" aria-controls="changelog">Обновления <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
     </main>
   </div>
   <dialog id="installation" aria-labelledby="guide-title"><div class="dialog-body">
@@ -56,4 +57,51 @@
     <li><div><h3>Выбери сборку</h3><p>На этой странице выбери версию Simple Voice Plus и укажи свою версию Minecraft.</p></div></li>
     <li><div><h3>Установи дополнение</h3><p>Помести файл <code>.jar</code> в папку <code>mods</code> рядом с Simple Voice Chat и перезапусти игру.</p></div></li></ol></div>
   </dialog>
+  <dialog id="changelog" class="changelog" aria-labelledby="changelog-title"><div class="dialog-body">
+    <div class="dialog-heading">
+      <div><p class="kicker">SIMPLE VOICE PLUS</p><h2 id="changelog-title">Обновления</h2></div>
+      <button class="close" type="button" aria-label="Закрыть обновления"><svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+    </div>
+    <div class="release-tabs" role="tablist" aria-label="Версия мода">
+      <button id="log-tab-171" type="button" role="tab" aria-selected="true" aria-controls="log-171"><span>1.7.1</span><small>Новая</small></button>
+      <button id="log-tab-170" type="button" role="tab" aria-selected="false" aria-controls="log-170" tabindex="-1"><span>1.7.0</span><small>Предыдущая</small></button>
+    </div>
+    <section id="log-171" class="release-notes" role="tabpanel" aria-labelledby="log-tab-171">
+      <h3>Simple Voice+ 1.7.1 - обновление голосового чата</h3>
+      <p class="release-summary">В этой версии я исправил отображение игроков, доработал автогромкость и добавил индикатор своего микрофона.</p>
+      <h4>Интерфейс и статусы</h4>
+      <ul class="release-points">
+        <li>Теперь видно, когда вы сами говорите и насколько громко звучит ваш микрофон.</li>
+        <li>Иконки голосового чата в Tab больше не пропадают после выхода из группы.</li>
+        <li>Мод запоминает игроков, чтобы точнее отображать и обновлять их статусы.</li>
+      </ul>
+      <h4>Автогромкость</h4>
+      <ul class="release-points">
+        <li>В автоматическом режиме мод распознаёт резкие крики и слишком громкие голоса, приглушает их и плавно возвращает исходную громкость.</li>
+        <li>Можно настроить силу приглушения и скорость восстановления громкости.</li>
+      </ul>
+      <a class="notes-download" href="#release" data-download-version="1.7.1">Скачать 1.7.1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+    <section id="log-170" class="release-notes" role="tabpanel" aria-labelledby="log-tab-170" hidden>
+      <h3>Simple Voice Plus - улучшенный голосовой чат</h3>
+      <p class="release-summary">Когда на сервере появился Simple Voice Chat, мне не хватало нескольких настроек. Так появилось это дополнение.</p>
+      <h4>Голосовые группы и интерфейс</h4>
+      <ul class="release-points">
+        <li>Улучшена синхронизация участников голосовых групп.</li>
+        <li>В Tab отображаются статусы голосового чата игроков.</li>
+        <li>Слева сверху видно, кто говорит и с какой громкостью. Участники группы и игроки рядом показаны отдельно.</li>
+      </ul>
+      <h4>Управление громкостью</h4>
+      <ul class="release-points">
+        <li><kbd>Shift + ПКМ</kbd> по игроку позволяет быстро заглушить его или изменить его громкость.</li>
+        <li>Автогромкость автоматически приглушает слишком громких игроков.</li>
+        <li>Переработано меню громкости. Индивидуальные настройки доступны через Mod Menu.</li>
+      </ul>
+      <a class="notes-download" href="#release" data-download-version="1.7.0">Скачать 1.7.0 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+    <footer class="notes-footer">
+      <p>Для работы дополнения нужен оригинальный <strong>Simple Voice Chat</strong>. При обновлении удалите предыдущий файл Simple Voice Plus из папки <code>mods</code>.</p>
+      <div class="notes-credits"><span>Баги и предложения: <a href="https://t.me/tommu">@tommu</a></span><a href="https://t.me/skoldev">SKOL DEV</a></div>
+    </footer>
+  </div></dialog>
 </body></html>

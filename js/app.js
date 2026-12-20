@@ -17,7 +17,7 @@
     if (pairs.length) releases.set(mod, new Map(pairs));
   }
 
-  let current = null, dialogTimer = 0, opener;
+  let current = null;
   function makePicker(trigger, label, menu, change) {
     const wrapper = trigger.parentElement;
     let items = [], selected;
@@ -129,11 +129,14 @@
     try { localStorage.setItem('svp.minecraft', mc); } catch { }
     updateDownload();
   });
-  const modPicker = makePicker(id('mod'), id('mod-value'), id('mod-choices'), v => {
+  const modPicker = makePicker(id('mod'), id('mod-value'), id('mod-choices'), selectMod);
+
+  function selectMod(v) {
+    if (!releases.has(v)) return;
     mod = v;
     modPicker.sync(mod);
     showMinecraft();
-  });
+  }
 
   function showMinecraft() {
     const files = releases.get(mod);
@@ -169,35 +172,88 @@
   modPicker.render(mods, mod);
   showMinecraft();
 
-  const closeButton = dlg.querySelector('.close');
-  function openGuide(button) {
-    current?.close(false, true); clearTimeout(dialogTimer); dlg.classList.remove('closing');
-    opener = button;
-    if (!dlg.open) dlg.showModal();
-    closeButton.focus({ preventScroll: true });
+  function bindDialog(panel, focusTarget) {
+    let source, timer, afterClose, outsideDown = false;
+    const closeButton = panel.querySelector('.close');
+    function open(button) {
+      current?.close(false, true);
+      clearTimeout(timer);
+      panel.classList.remove('closing');
+      source = button;
+      afterClose = undefined;
+      if (!panel.open) panel.showModal();
+      (focusTarget?.() || closeButton).focus({ preventScroll: true });
+    }
+    function close(onClosed) {
+      if (!panel.open || panel.classList.contains('closing')) return;
+      afterClose = onClosed;
+      if (reduce.matches) { panel.close(); return; }
+      panel.classList.add('closing');
+      timer = setTimeout(() => { if (panel.open) panel.close(); }, 140);
+    }
+    function outside(e) {
+      if (e.target !== panel) return false;
+      const r = panel.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    }
+    closeButton.addEventListener('click', () => close());
+    panel.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    panel.addEventListener('pointerdown', e => { outsideDown = outside(e); });
+    panel.addEventListener('pointercancel', () => { outsideDown = false; });
+    panel.addEventListener('click', e => { if (outsideDown && outside(e)) close(); outsideDown = false; });
+    panel.addEventListener('close', () => {
+      if (panel.open) return;
+      clearTimeout(timer);
+      panel.classList.remove('closing');
+      outsideDown = false;
+      if (afterClose) { const go = afterClose; afterClose = undefined; go(); }
+      else if (source?.isConnected) source.focus({ preventScroll: true });
+    });
+    return { open, close };
   }
-  function closeGuide() {
-    if (!dlg.open || dlg.classList.contains('closing')) return;
-    if (reduce.matches) { dlg.close(); return; }
-    dlg.classList.add('closing');
-    dialogTimer = setTimeout(() => { if (dlg.open && dlg.classList.contains('closing')) dlg.close(); }, 140);
-  }
-  document.querySelectorAll('[data-guide]').forEach(b => b.addEventListener('click', () => openGuide(b)));
-  closeButton.addEventListener('click', closeGuide);
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeGuide(); });
-  let outsideDown = false;
-  function outsideDialog(e) {
-    if (e.target !== dlg) return false;
-    const r = dlg.getBoundingClientRect();
-    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-  }
-  dlg.addEventListener('pointerdown', e => { outsideDown = outsideDialog(e); });
-  dlg.addEventListener('pointercancel', () => { outsideDown = false; });
-  dlg.addEventListener('click', e => { if (outsideDown && outsideDialog(e)) closeGuide(); outsideDown = false; });
-  dlg.addEventListener('close', () => {
-    if (dlg.open) return;
-    clearTimeout(dialogTimer); dlg.classList.remove('closing'); outsideDown = false;
-    if (opener?.isConnected) opener.focus({ preventScroll: true });
-  });
 
+  const guide = bindDialog(dlg);
+  document.querySelectorAll('[data-guide]').forEach(button =>
+    button.addEventListener('click', () => guide.open(button)));
+
+  const changelog = id('changelog');
+  const tabs = [...changelog.querySelectorAll('[role="tab"]')];
+  let activeTab = tabs[0];
+  const notes = bindDialog(changelog, () => activeTab);
+  id('updates').addEventListener('click', e => notes.open(e.currentTarget));
+  function activateTab(tab, focus = false) {
+    activeTab = tab;
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      id(item.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (focus) tab.focus();
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', e => {
+      const n = tabs.indexOf(tab);
+      const next = {
+        ArrowLeft: (n + tabs.length - 1) % tabs.length,
+        ArrowRight: (n + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.prototype.hasOwnProperty.call(next, e.key)) return;
+      e.preventDefault();
+      activateTab(tabs[next[e.key]], true);
+    });
+  }
+  changelog.querySelectorAll('[data-download-version]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      selectMod(link.dataset.downloadVersion);
+      notes.close(() => {
+        id('release').scrollIntoView({ block: 'center', behavior: reduce.matches ? 'instant' : 'smooth' });
+        (download.hasAttribute('href') ? download : id('mod')).focus({ preventScroll: true });
+      });
+    });
+  });
 })();

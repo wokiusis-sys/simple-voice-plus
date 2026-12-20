@@ -201,3 +201,49 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
   .wave-stage { height: 106px }
   .emblem { width: 74px }
 }
+
+.updates-row { display: flex; justify-content: center; margin-top: 6px }
+#updates {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 44px; padding: 8px 18px; border-radius: 12px;
+  font: inherit; font-size: 13px; font-weight: 650;
+  color: #ceebdf; border: 1px solid #52736d; background: #19353b;
+}
+#updates .icon, .notes-download .icon { width: 15px; height: 15px; flex: none }
+.changelog {
+  width: min(568px, calc(100vw - 24px));
+  max-height: min(92vh, 760px); max-height: min(92dvh, 760px); overscroll-behavior: contain;
+}
+.changelog .dialog-body { padding: clamp(17px, 4vw, 29px) }
+.release-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
+  padding: 4px; margin: 20px 0; border: 1px solid #3c5a60; border-radius: 13px; background: #10262f;
+}
+.release-tabs button {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 9px;
+  min-height: 43px; padding: 6px; border: 1px solid transparent; border-radius: 9px;
+  background: transparent; color: #bbd2d3; font: inherit; font-weight: 650;
+}
+.release-tabs button[aria-selected="true"] { border-color: #5e8b81; background: #234541; color: #e0fff0 }
+.release-tabs small { color: #aed6cb; font-size: 10px; font-weight: 570 }
+.release-notes:not([hidden]) { animation: reveal .16s ease-out }
+.release-notes h3 { margin: 0; font-size: clamp(18px, 4vw, 23px); line-height: 1.25; letter-spacing: -.025em }
+.release-summary { margin: 8px 0 0; color: #c1d5d6; font-size: 14px; line-height: 1.55 }
+.release-notes h4 { margin: 19px 0 6px; padding-top: 12px; border-top: 1px solid #78999c32; color: var(--mint); font-size: 13px }
+.release-points { margin: 0; padding-left: 19px; font-size: 14px; color: #d3e2e3; line-height: 1.5 }
+.release-points li + li { margin-top: 5px }
+.release-points li::marker { color: #81b9a8 }
+.notes-download {
+  display: inline-flex; align-items: center; justify-content: center; gap: 11px; margin-top: 17px;
+  min-height: 44px; padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 730;
+  background: #a7e8d0; color: #102d2c; text-decoration: none;
+}
+.notes-footer { margin-top: 19px; padding-top: 13px; border-top: 1px solid #78999c32; font-size: 12px; line-height: 1.45; color: #a9c5c6 }
+.notes-footer p { margin: 0 0 8px }
+.notes-credits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px }
+.notes-credits a { color: #c2f2df; text-underline-offset: 3px }
+@media (hover: hover) {
+  #updates:hover, .release-tabs button:hover { border-color: #91c7b6; background: #234641 }
+  #updates:hover .icon, .notes-download:hover .icon { transform: translateX(3px) }
+  .notes-download:hover { background: #bbf6df }
+}
