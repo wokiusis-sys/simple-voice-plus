@@ -6,9 +6,9 @@
   <meta name="description" content="Simple Voice Plus — дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
   <title>Simple Voice Plus · Скачать мод</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="animations/motion.css">
+  <link rel="stylesheet" href="css/site.css?v=counter2"><link rel="stylesheet" href="animations/motion.css">
   <script defer src="js/releases.js"></script><script defer src="js/app.js"></script>
-  <script defer src="js/download-counter.js"></script>
+  <script defer src="js/download-counter.js?v=2"></script>
   <script defer src="animations/wave-frames.js"></script><script defer src="animations/visual.js"></script>
 </head>
 <body>
@@ -55,5 +55,8 @@
     <li><div><h3>Выбери сборку</h3><p>На этой странице укажи ту же версию Minecraft и скачай Simple Voice Plus.</p></div></li>
     <li><div><h3>Установи дополнение</h3><p>Помести файл <code>.jar</code> в папку <code>mods</code> рядом с Simple Voice Chat и перезапусти игру.</p></div></li></ol></div>
   </dialog>
-  <div id="download-counter" class="download-counter" data-endpoint="https://simple-voice-plus-download-counter.zurnev.chatgpt.site/api/count" hidden>Скачиваний: <span data-count></span></div>
+  <div id="download-counter" class="download-counter" data-endpoint="https://simple-voice-plus-download-counter.zurnev.chatgpt.site/api/count" data-state="loading">
+    <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+    <span>Скачиваний:</span> <span class="counter-value" data-count>…</span>
+  </div>
 </body></html>

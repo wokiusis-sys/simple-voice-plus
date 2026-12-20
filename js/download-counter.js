@@ -15,13 +15,29 @@
   const key = 'svp.download-browser.v1';
   const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
   const formatter = new Intl.NumberFormat('ru-RU');
-  let lastCount, getBusy = false, postBusy = false, timer = 0, nextRetry = 0;
+  const cachedKey = 'svp.download-total.v1';
+  let lastCount;
+  try {
+    const saved = localStorage.getItem(cachedKey);
+    const n = saved === null ? NaN : Number(saved);
+    if (Number.isSafeInteger(n) && n >= 0) lastCount = n;
+  } catch { /* Optional display cache. */ }
+  let getBusy = false, postBusy = false, timer = 0, nextRetry = 0;
   const reachable = () => navigator.onLine !== false;
+  function show(state) {
+    widget.dataset.state = state;
+    label.textContent = lastCount === undefined
+      ? (state === 'loading' ? '…' : 'нет связи')
+      : (state === 'live' ? '' : '≈ ') + formatter.format(lastCount);
+    widget.title = state === 'live' ? 'Учитывается первое скачивание с каждого браузера'
+      : lastCount === undefined ? 'Сервер счётчика пока не ответил' : 'Последнее полученное число';
+  }
+  show(reachable() ? 'loading' : 'unavailable');
   function update(count) {
     if (!Number.isSafeInteger(count) || count < 0) return false;
     lastCount = Math.max(lastCount ?? count, count);
-    label.textContent = formatter.format(lastCount);
-    widget.hidden = false;
+    try { localStorage.setItem(cachedKey, String(lastCount)); } catch {}
+    show('live');
     return true;
   }
   async function request(body) {
@@ -76,9 +92,10 @@
     finally { postBusy = false; }
   }
   async function refresh() {
-    if (document.hidden || getBusy || !reachable()) return;
+    if (document.hidden || getBusy) return;
+    if (!reachable()) { show('unavailable'); return; }
     getBusy = true;
-    try { await request(); }
+    try { if (!await request()) show('unavailable'); }
     finally { getBusy = false; }
   }
   function cycle() {
@@ -101,5 +118,6 @@
   });
   document.addEventListener('visibilitychange', cycle);
   addEventListener('online', cycle);
+  addEventListener('offline', () => show('unavailable'));
   cycle();
 })();
