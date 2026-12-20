@@ -28,3 +28,14 @@
 ## Обратная связь
 
 Нашёл баг или есть идея, как сделать мод удобнее? Напиши в Telegram: [@tommu](https://t.me/tommu).
+
+---
+
+<p align="center">
+  <img src="assets/skol-dev.svg" alt="Разработано SKOL DEV" width="620">
+</p>
+
+<p align="center">
+  Создаём то, чего нам самим не хватало в Minecraft.<br>
+  Бесплатные моды, открытые идеи и никакой скуки.
+</p>
