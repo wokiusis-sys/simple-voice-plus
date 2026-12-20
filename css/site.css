@@ -209,37 +209,19 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
 }
 .changelog::-webkit-scrollbar { display: none }
 .changelog .dialog-body { padding: clamp(17px, 4vw, 29px) }
-.history-picker { margin: 14px 0 17px }
-.history-picker summary {
-  display: inline-flex; align-items: baseline; gap: 5px;
-  min-height: 36px; padding: 7px 0; list-style: none;
-  color: #b7cecf; cursor: pointer; font-size: 13px;
-}
-.history-picker summary::-webkit-details-marker { display: none }
-.history-picker summary strong { color: var(--mint); text-decoration: underline; text-underline-offset: 3px }
-.history-menu {
-  margin-top: 3px; padding: 5px; border: 1px solid #3c5a60;
-  border-radius: 11px; background: #10262f;
-}
+.history-field { margin: 18px 0 }
+#history-choices { scrollbar-width: none }
+#history-choices::-webkit-scrollbar { display: none }
 .history-search {
-  width: 100%; min-height: 38px; padding: 6px 9px;
-  color: var(--ink); background: transparent;
-  border: 0; border-bottom: 1px solid #3c5a60; border-radius: 0; font: inherit;
+  position: sticky; top: 0; z-index: 1;
+  width: 100%; min-height: 38px; margin-bottom: 4px; padding: 6px 9px;
+  color: var(--ink); background: #142e36; border: 0;
+  border-bottom: 1px solid #547971; font: inherit;
 }
 .history-search::placeholder { color: #a2bfc1; opacity: 1 }
 .history-search::-webkit-search-cancel-button { display: none }
-.history-list {
-  list-style: none; margin: 4px 0 0; padding: 0; max-height: min(218px, 35vh);
-  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
-}
-.history-list::-webkit-scrollbar { display: none }
-.history-list button {
-  display: block; width: 100%; min-height: 38px; padding: 5px 9px;
-  border-radius: 7px; background: transparent; color: var(--ink); font: inherit; text-align: left;
-}
-.history-list button[aria-current="true"] { background: #234541; color: #e0fff0 }
 .history-empty { margin: 0; padding: 7px 9px; color: #a2bfc1; font-size: 13px }
-.history-picker :is(summary, button, input):focus-visible { outline: 2px solid var(--mint); outline-offset: -2px }
+#history-choices [hidden] { display: none }
 .notes-download[hidden] { display: none }
 .notes-download .icon { width: 15px; height: 15px; flex: none }
 

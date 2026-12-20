@@ -18,9 +18,9 @@
   }
 
   let current = null;
-  function makePicker(trigger, label, menu, change) {
+  function makePicker(trigger, label, menu, change, { tray = menu, search, empty, scroller } = {}) {
     const wrapper = trigger.parentElement;
-    let items = [], selected;
+    let items = [], visible = [], selected;
     let timer = 0, typeTimer = 0, typed = '';
 
     function sync(v) {
@@ -41,17 +41,37 @@
         });
         return b;
       });
-      menu.replaceChildren(...items);
+      tray.replaceChildren(...items);
+      if (search) search.hidden = items.length <= 12;
+      resetFilter();
       trigger.disabled = !items.length;
       sync(v);
     }
 
+    function filter() {
+      const query = search?.value.trim() || '';
+      visible = items.filter(b => {
+        b.hidden = !b.dataset.version.includes(query);
+        return !b.hidden;
+      });
+      if (empty) empty.hidden = visible.length > 0;
+      menu.scrollTop = 0;
+    }
+
+    function resetFilter() {
+      if (search) search.value = '';
+      filter();
+    }
+
+    search?.addEventListener('input', filter);
+
     function focus(i) {
-      const b = items[(i + items.length) % items.length];
+      const b = visible[(i + visible.length) % visible.length];
       if (!b) return;
       b.focus({ preventScroll: true });
       const top = b.offsetTop, bottom = top + b.offsetHeight;
-      if (top < menu.scrollTop) menu.scrollTop = top;
+      const inset = search && !search.hidden ? search.offsetHeight : 0;
+      if (top < menu.scrollTop + inset) menu.scrollTop = Math.max(0, top - inset);
       else if (bottom > menu.scrollTop + menu.clientHeight) menu.scrollTop = bottom - menu.clientHeight;
     }
 
@@ -59,6 +79,12 @@
       if (current !== api) return;
       const rect = trigger.getBoundingClientRect();
       const bottom = rect.bottom + 6 + menu.offsetHeight;
+      if (scroller) {
+        const room = scroller.getBoundingClientRect();
+        const extra = bottom + 8 - room.bottom;
+        if (extra > 0) scroller.scrollTop += Math.min(extra, Math.max(0, rect.top - room.top - 8));
+        return;
+      }
       const needed = Math.max(0, bottom + 12 - viewportPage.getBoundingClientRect().bottom);
       document.body.style.setProperty('--menu-space', Math.ceil(needed) + 'px');
       if (bottom > innerHeight - 8) {
@@ -75,7 +101,9 @@
       clearTimeout(timer);
       menu.classList.remove('closing'); menu.hidden = false; menu.inert = false;
       trigger.setAttribute('aria-expanded', 'true');
-      focus(Math.max(0, items.findIndex(b => b.dataset.version === selected)));
+      resetFilter();
+      if (search && !search.hidden && !matchMedia('(pointer: coarse)').matches) search.focus({ preventScroll: true });
+      else focus(Math.max(0, visible.findIndex(b => b.dataset.version === selected)));
       fit();
     }
 
@@ -104,13 +132,24 @@
     menu.addEventListener('keydown', e => {
       if (current !== api) return;
       if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      if (e.key === 'Tab' && search && e.target === search && !e.shiftKey && visible.length) {
+        e.preventDefault(); focus(0); return;
+      }
       if (e.key === 'Tab') { close(true, true); return; }
-      const i = Math.max(0, items.indexOf(document.activeElement));
-      const keys = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 };
+      if (search && e.target === search) {
+        if (e.key === 'ArrowDown' && visible.length) { e.preventDefault(); focus(0); }
+        else if (e.key === 'Enter' && visible.length === 1) { e.preventDefault(); visible[0].click(); }
+        return;
+      }
+      const i = Math.max(0, visible.indexOf(document.activeElement));
+      if (search && !search.hidden && e.key === 'ArrowUp' && i === 0) {
+        e.preventDefault(); search.focus({ preventScroll: true }); return;
+      }
+      const keys = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: visible.length - 1 };
       if (Object.prototype.hasOwnProperty.call(keys, e.key)) { e.preventDefault(); focus(keys[e.key]); return; }
       if (/^[0-9.]$/.test(e.key)) {
         e.preventDefault(); clearTimeout(typeTimer); typed += e.key;
-        const next = items.findIndex(b => b.dataset.version.startsWith(typed));
+        const next = visible.findIndex(b => b.dataset.version.startsWith(typed));
         if (next >= 0) focus(next);
         typeTimer = setTimeout(() => { typed = ''; }, 650);
       }
@@ -187,6 +226,7 @@
     function close(onClosed) {
       if (!panel.open || panel.classList.contains('closing')) return;
       afterClose = onClosed;
+      current?.close(false, true);
       if (reduce.matches) { panel.close(); return; }
       panel.classList.add('closing');
       timer = setTimeout(() => { if (panel.open) panel.close(); }, 140);
@@ -217,20 +257,24 @@
     button.addEventListener('click', () => guide.open(button)));
 
   const changelog = id('changelog');
-  const picker = id('history-picker'), summary = id('history-summary'), search = id('history-search');
-  const list = id('history-list'), empty = id('history-empty');
+  const historyButton = id('history-picker');
   const title = id('history-title'), content = id('history-content'), action = id('history-download');
   const compareVersions = new Intl.Collator('en', { numeric: true });
   const readNotes = Array.isArray(window.SVPChangelog) ? window.SVPChangelog : [];
   const archive = [...new Map(readNotes.filter(entry => validVersion(entry?.version) &&
     typeof entry.title === 'string').map(entry => [entry.version, entry])).values()]
     .sort((a, b) => compareVersions.compare(b.version, a.version));
-  let active, options = [];
-  const notes = bindDialog(changelog, () => summary);
+  let active;
+  const byVersion = new Map(archive.map(entry => [entry.version, entry]));
+  const historyPicker = makePicker(historyButton, id('history-version'), id('history-choices'), version => {
+    showEntry(byVersion.get(version));
+    historyPicker.sync(version);
+  }, { tray: id('history-options'), search: id('history-search'), empty: id('history-empty'), scroller: changelog });
+  const notes = bindDialog(changelog, () => historyButton);
+  historyPicker.render(archive.map(entry => entry.version), archive[0]?.version);
 
   function showEntry(entry) {
     active = entry;
-    id('history-version').textContent = entry.version;
     title.textContent = entry.title;
     const blocks = [];
     if (entry.intro) {
@@ -255,69 +299,10 @@
     action.hidden = !releases.has(entry.version);
   }
 
-  function renderHistory() {
-    const query = search.value.toLowerCase().trim();
-    const matches = query ? archive.filter(entry =>
-      entry.version.includes(query) || entry.title.toLowerCase().includes(query)) : archive;
-    const rows = document.createDocumentFragment();
-    options = matches.map((entry, i) => {
-      const row = document.createElement('li'), button = document.createElement('button');
-      button.type = 'button';
-      button.tabIndex = i === 0 ? 0 : -1;
-      button.textContent = entry.version;
-      if (entry === active) button.setAttribute('aria-current', 'true');
-      button.addEventListener('click', () => {
-        showEntry(entry);
-        picker.open = false;
-        summary.focus({ preventScroll: true });
-        changelog.scrollTop = 0;
-      });
-      row.append(button);
-      rows.append(row);
-      return button;
-    });
-    list.replaceChildren(rows);
-    list.scrollTop = 0;
-    empty.hidden = options.length > 0;
-  }
-  function focusResult(i) {
-    const button = options[i];
-    if (!button) return;
-    const tabbable = list.querySelector('[tabindex="0"]');
-    if (tabbable) tabbable.tabIndex = -1;
-    button.tabIndex = 0;
-    button.focus();
-  }
-  search.addEventListener('input', renderHistory);
-  search.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowDown' || !options.length) return;
-    e.preventDefault();
-    focusResult(0);
-  });
-  list.addEventListener('keydown', e => {
-    const i = options.indexOf(document.activeElement);
-    const target = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: options.length - 1 };
-    if (i < 0 || !Object.prototype.hasOwnProperty.call(target, e.key)) return;
-    e.preventDefault();
-    if (e.key === 'ArrowUp' && i === 0) search.focus();
-    else focusResult(Math.max(0, Math.min(options.length - 1, target[e.key])));
-  });
-  picker.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !picker.open) return;
-    e.preventDefault();
-    picker.open = false;
-    summary.focus();
-  });
-  picker.addEventListener('toggle', () => {
-    if (!picker.open) return;
-    search.value = '';
-    renderHistory();
-  });
   id('updates').disabled = !archive.length;
   id('updates').addEventListener('click', e => {
     if (!archive.length) return;
     if (!active) showEntry(archive[0]);
-    picker.open = false;
     changelog.scrollTop = 0;
     notes.open(e.currentTarget);
   });
