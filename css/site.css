@@ -202,3 +202,22 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
   .wave-stage { height: 106px }
   .emblem { width: 74px }
 }
+
+/* Shared counter starts hidden until the service returns a real total. */
+.download-counter {
+  position: fixed;
+  inset-inline-end: max(14px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(10px, env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+  color: #adc2bf;
+  font-size: .75rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 5px #0b1c25;
+  pointer-events: none;
+}
+.download-counter[hidden] { display: none; }
+@media (max-width: 720px), (max-height: 530px) {
+  body:has(.download-counter:not([hidden])) main { padding-bottom: 24px; }
+}
