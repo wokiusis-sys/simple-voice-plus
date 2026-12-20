@@ -131,10 +131,10 @@ h2 { font-size: clamp(22px, 2.1vw, 30px); line-height: 1.12; letter-spacing: -.0
   margin-top: 17px; padding-top: 12px; border-top: 1px solid #91b9be20; font-size: 12px; color: #afc5c6;
 }
 #note { overflow-wrap: anywhere }
-#guide, #all { display: inline-flex; align-items: center; gap: 9px; color: #c3d6d7; font-weight: 550; font-size: 14px }
+.help-button, #all { display: inline-flex; align-items: center; gap: 9px; color: #c3d6d7; font-weight: 550; font-size: 14px }
 #all { color: var(--mint); white-space: nowrap; font-size: 13px }
-.help-row { display: flex; justify-content: center; align-items: center; margin-top: 9px }
-#guide { min-height: 44px; padding: 4px 12px }
+.help-row { display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 9px }
+.help-button { min-height: 44px; padding: 4px 12px }
 .help-row .icon { width: 16px; height: 16px; color: var(--mint) }
 
 dialog {
@@ -202,31 +202,42 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
   .emblem { width: 74px }
 }
 
-.updates-row { display: flex; justify-content: center; margin-top: 6px }
-#updates {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 44px; padding: 8px 18px; border-radius: 12px;
-  font: inherit; font-size: 13px; font-weight: 650;
-  color: #ceebdf; border: 1px solid #52736d; background: #19353b;
-}
-#updates .icon, .notes-download .icon { width: 15px; height: 15px; flex: none }
 .changelog {
   width: min(568px, calc(100vw - 24px));
-  max-height: min(92vh, 760px); max-height: min(92dvh, 760px); overscroll-behavior: contain;
+  max-height: min(92vh, 760px); max-height: min(92dvh, 760px);
+  overscroll-behavior: contain; scrollbar-width: none;
 }
+.changelog::-webkit-scrollbar { display: none }
 .changelog .dialog-body { padding: clamp(17px, 4vw, 29px) }
-.release-tabs {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
-  padding: 4px; margin: 20px 0; border: 1px solid #3c5a60; border-radius: 13px; background: #10262f;
+.history-picker { margin: 18px 0 }
+.history-picker summary { list-style: none }
+.history-picker summary::-webkit-details-marker { display: none }
+.history-picker summary strong { color: var(--mint); margin-left: 4px }
+.history-picker[open] summary .chevron { transform: rotate(180deg) }
+.history-menu { margin-top: 6px; padding: 9px; border: 1px solid #45696b; border-radius: 12px; background: #10262f }
+.history-menu .field-label { margin: 1px 3px 4px }
+.history-search {
+  width: 100%; min-height: 40px; padding: 7px 10px;
+  color: var(--ink); background: #162e37; border: 1px solid #41626b; border-radius: 8px; font: inherit;
 }
-.release-tabs button {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 9px;
-  min-height: 43px; padding: 6px; border: 1px solid transparent; border-radius: 9px;
-  background: transparent; color: #bbd2d3; font: inherit; font-weight: 650;
+.history-search::placeholder { color: #a2bfc1; opacity: 1 }
+.history-list { list-style: none; margin: 7px 0; padding: 0 }
+.history-list button {
+  display: flex; align-items: center; justify-content: space-between; gap: 7px;
+  width: 100%; min-height: 38px; padding: 5px 8px; border-radius: 7px;
+  background: transparent; color: var(--ink); font: inherit; text-align: left;
 }
-.release-tabs button[aria-selected="true"] { border-color: #5e8b81; background: #234541; color: #e0fff0 }
-.release-tabs small { color: #aed6cb; font-size: 10px; font-weight: 570 }
-.release-notes:not([hidden]) { animation: reveal .16s ease-out }
+.history-list button[aria-current="true"] { background: #234541; color: #e0fff0 }
+.history-list small, .history-pages { color: #aed6cb; font-size: 11px }
+.history-pages { display: flex; justify-content: space-between; align-items: center; gap: 6px; text-align: center }
+.history-pages button {
+  min-height: 36px; padding: 6px; color: #d3ebe6; font: inherit; font-weight: 650;
+}
+.history-pages button:disabled { opacity: .38; cursor: default }
+.history-picker :is(summary, button, input):focus-visible { outline: 2px solid var(--mint); outline-offset: -2px }
+.notes-download[hidden] { display: none }
+.notes-download .icon { width: 15px; height: 15px; flex: none }
+
 .release-notes h3 { margin: 0; font-size: clamp(18px, 4vw, 23px); line-height: 1.25; letter-spacing: -.025em }
 .release-summary { margin: 8px 0 0; color: #c1d5d6; font-size: 14px; line-height: 1.55 }
 .release-notes h4 { margin: 19px 0 6px; padding-top: 12px; border-top: 1px solid #78999c32; color: var(--mint); font-size: 13px }
@@ -243,7 +254,7 @@ code { color: #d1f6df; font-family: ui-monospace, Consolas, monospace; font-size
 .notes-credits { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px }
 .notes-credits a { color: #c2f2df; text-underline-offset: 3px }
 @media (hover: hover) {
-  #updates:hover, .release-tabs button:hover { border-color: #91c7b6; background: #234641 }
-  #updates:hover .icon, .notes-download:hover .icon { transform: translateX(3px) }
+  .history-list button:hover { background: #234641 }
+  .notes-download:hover .icon { transform: translateX(3px) }
   .notes-download:hover { background: #bbf6df }
 }

@@ -6,8 +6,8 @@
   <meta name="description" content="Simple Voice Plus - дополнение для Simple Voice Chat. Выберите версию Minecraft, чтобы скачать сборку для Fabric.">
   <title>Simple Voice Plus · Скачать мод</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="css/site.css?v=171-notes"><link rel="stylesheet" href="animations/motion.css">
-  <script defer src="js/releases.js?v=171"></script><script defer src="js/app.js?v=171-notes"></script>
+  <link rel="stylesheet" href="css/site.css?v=171-history"><link rel="stylesheet" href="animations/motion.css?v=171-history">
+  <script defer src="js/releases.js?v=171"></script><script defer src="js/changelog.js?v=171-history"></script><script defer src="js/app.js?v=171-history"></script>
   <script defer src="animations/wave-frames.js"></script><script defer src="animations/visual.js"></script>
 </head>
 <body>
@@ -46,8 +46,10 @@
         <div class="release-foot"><span id="note" role="status">Загрузка списка сборок…</span><a id="all" hidden>Все релизы <span aria-hidden="true">↗</span></a></div>
         <noscript>Для выбора версии включите JavaScript в браузере.</noscript>
       </article>
-      <div class="help-row"><button type="button" id="guide" data-guide>Как установить мод? <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-      <div class="updates-row"><button type="button" id="updates" aria-haspopup="dialog" aria-controls="changelog">Обновления <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      <div class="help-row">
+        <button type="button" id="guide" class="help-button" data-guide>Как установить мод? <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" id="updates" class="help-button" aria-haspopup="dialog" aria-controls="changelog">Обновления <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
     </main>
   </div>
   <dialog id="installation" aria-labelledby="guide-title"><div class="dialog-body">
@@ -62,42 +64,23 @@
       <div><p class="kicker">SIMPLE VOICE PLUS</p><h2 id="changelog-title">Обновления</h2></div>
       <button class="close" type="button" aria-label="Закрыть обновления"><svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
     </div>
-    <div class="release-tabs" role="tablist" aria-label="Версия мода">
-      <button id="log-tab-171" type="button" role="tab" aria-selected="true" aria-controls="log-171"><span>1.7.1</span><small>Новая</small></button>
-      <button id="log-tab-170" type="button" role="tab" aria-selected="false" aria-controls="log-170" tabindex="-1"><span>1.7.0</span><small>Предыдущая</small></button>
-    </div>
-    <section id="log-171" class="release-notes" role="tabpanel" aria-labelledby="log-tab-171">
-      <h3>Simple Voice+ 1.7.1 - обновление голосового чата</h3>
-      <p class="release-summary">В этой версии я исправил отображение игроков, доработал автогромкость и добавил индикатор своего микрофона.</p>
-      <h4>Интерфейс и статусы</h4>
-      <ul class="release-points">
-        <li>Теперь видно, когда вы сами говорите и насколько громко звучит ваш микрофон.</li>
-        <li>Иконки голосового чата в Tab больше не пропадают после выхода из группы.</li>
-        <li>Мод запоминает игроков, чтобы точнее отображать и обновлять их статусы.</li>
-      </ul>
-      <h4>Автогромкость</h4>
-      <ul class="release-points">
-        <li>В автоматическом режиме мод распознаёт резкие крики и слишком громкие голоса, приглушает их и плавно возвращает исходную громкость.</li>
-        <li>Можно настроить силу приглушения и скорость восстановления громкости.</li>
-      </ul>
-      <a class="notes-download" href="#release" data-download-version="1.7.1">Скачать 1.7.1 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </section>
-    <section id="log-170" class="release-notes" role="tabpanel" aria-labelledby="log-tab-170" hidden>
-      <h3>Simple Voice Plus - улучшенный голосовой чат</h3>
-      <p class="release-summary">Когда на сервере появился Simple Voice Chat, мне не хватало нескольких настроек. Так появилось это дополнение.</p>
-      <h4>Голосовые группы и интерфейс</h4>
-      <ul class="release-points">
-        <li>Улучшена синхронизация участников голосовых групп.</li>
-        <li>В Tab отображаются статусы голосового чата игроков.</li>
-        <li>Слева сверху видно, кто говорит и с какой громкостью. Участники группы и игроки рядом показаны отдельно.</li>
-      </ul>
-      <h4>Управление громкостью</h4>
-      <ul class="release-points">
-        <li><kbd>Shift + ПКМ</kbd> по игроку позволяет быстро заглушить его или изменить его громкость.</li>
-        <li>Автогромкость автоматически приглушает слишком громких игроков.</li>
-        <li>Переработано меню громкости. Индивидуальные настройки доступны через Mod Menu.</li>
-      </ul>
-      <a class="notes-download" href="#release" data-download-version="1.7.0">Скачать 1.7.0 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <details class="history-picker" id="history-picker">
+      <summary class="control select" id="history-summary"><span>Версия <strong id="history-version"></strong></span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="history-menu">
+        <label for="history-search" class="field-label">Найти версию</label>
+        <input id="history-search" class="history-search" type="search" placeholder="Например, 1.7.1" autocomplete="off" spellcheck="false">
+        <ul class="history-list" id="history-list" aria-label="Результаты поиска"></ul>
+        <div class="history-pages">
+          <button type="button" id="history-prev">Назад</button>
+          <span id="history-count" role="status"></span>
+          <button type="button" id="history-next">Дальше</button>
+        </div>
+      </div>
+    </details>
+    <section class="release-notes" id="history-notes" aria-labelledby="history-title">
+      <h3 id="history-title"></h3>
+      <div id="history-content"></div>
+      <a class="notes-download" id="history-download" href="#release"><span></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
     <footer class="notes-footer">
       <p>Для работы дополнения нужен оригинальный <strong>Simple Voice Chat</strong>. При обновлении удалите предыдущий файл Simple Voice Plus из папки <code>mods</code>.</p>

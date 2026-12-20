@@ -12,8 +12,8 @@ dialog[open]::backdrop { animation: veil .18s ease-out }
 dialog[open].closing { animation: rise .14s ease-in reverse both }
 dialog[open].closing::backdrop { animation: veil .14s ease-in reverse both }
 @media (hover: hover) {
-  #guide:hover, #all:hover { color: var(--mint) }
-  #guide:hover .icon { transform: translateX(3px) }
+  .help-button:hover, #all:hover { color: var(--mint) }
+  .help-button:hover .icon { transform: translateX(3px) }
   .close:hover { background: #234641; color: #e1ffed; border-color: #91c7b6 }
   .close:hover .icon { transform: rotate(90deg) }
   .download:not([aria-disabled=true]):hover { background: #bbf6df; box-shadow: 0 5px 18px #76d9b220; transform: translateY(-1px) }

@@ -217,43 +217,106 @@
     button.addEventListener('click', () => guide.open(button)));
 
   const changelog = id('changelog');
-  const tabs = [...changelog.querySelectorAll('[role="tab"]')];
-  let activeTab = tabs[0];
-  const notes = bindDialog(changelog, () => activeTab);
-  id('updates').addEventListener('click', e => notes.open(e.currentTarget));
-  function activateTab(tab, focus = false) {
-    activeTab = tab;
-    for (const item of tabs) {
-      const active = item === tab;
-      item.setAttribute('aria-selected', String(active));
-      item.tabIndex = active ? 0 : -1;
-      id(item.getAttribute('aria-controls')).hidden = !active;
+  const picker = id('history-picker'), summary = id('history-summary'), search = id('history-search');
+  const list = id('history-list'), count = id('history-count');
+  const prev = id('history-prev'), next = id('history-next');
+  const title = id('history-title'), content = id('history-content'), action = id('history-download');
+  const compareVersions = new Intl.Collator('en', { numeric: true });
+  const readNotes = Array.isArray(window.SVPChangelog) ? window.SVPChangelog : [];
+  const archive = [...new Map(readNotes.filter(entry => validVersion(entry?.version) &&
+    typeof entry.title === 'string').map(entry => [entry.version, entry])).values()]
+    .sort((a, b) => compareVersions.compare(b.version, a.version));
+  const pageSize = 6;
+  let active, page = 0;
+  const notes = bindDialog(changelog, () => summary);
+
+  function showEntry(entry) {
+    active = entry;
+    id('history-version').textContent = entry.version;
+    title.textContent = entry.title;
+    const blocks = [];
+    if (entry.intro) {
+      const intro = document.createElement('p');
+      intro.className = 'release-summary';
+      intro.textContent = entry.intro;
+      blocks.push(intro);
     }
-    if (focus) tab.focus();
+    for (const group of entry.groups || []) {
+      const heading = document.createElement('h4'), bullets = document.createElement('ul');
+      heading.textContent = group.title;
+      bullets.className = 'release-points';
+      for (const item of group.items || []) {
+        const bullet = document.createElement('li');
+        bullet.textContent = item;
+        bullets.append(bullet);
+      }
+      blocks.push(heading, bullets);
+    }
+    content.replaceChildren(...blocks);
+    action.querySelector('span').textContent = 'Скачать ' + entry.version;
+    action.hidden = !releases.has(entry.version);
   }
-  for (const tab of tabs) {
-    tab.addEventListener('click', () => activateTab(tab));
-    tab.addEventListener('keydown', e => {
-      const n = tabs.indexOf(tab);
-      const next = {
-        ArrowLeft: (n + tabs.length - 1) % tabs.length,
-        ArrowRight: (n + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      };
-      if (!Object.prototype.hasOwnProperty.call(next, e.key)) return;
-      e.preventDefault();
-      activateTab(tabs[next[e.key]], true);
-    });
-  }
-  changelog.querySelectorAll('[data-download-version]').forEach(link => {
-    link.addEventListener('click', e => {
-      e.preventDefault();
-      selectMod(link.dataset.downloadVersion);
-      notes.close(() => {
-        id('release').scrollIntoView({ block: 'center', behavior: reduce.matches ? 'instant' : 'smooth' });
-        (download.hasAttribute('href') ? download : id('mod')).focus({ preventScroll: true });
+
+  function renderHistory() {
+    const query = search.value.toLowerCase().trim();
+    const matches = query ? archive.filter(entry =>
+      entry.version.includes(query) || entry.title.toLowerCase().includes(query)) : archive;
+    const pages = Math.ceil(matches.length / pageSize);
+    page = Math.max(0, Math.min(page, pages - 1));
+    const rows = matches.slice(page * pageSize, (page + 1) * pageSize).map(entry => {
+      const row = document.createElement('li'), button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = entry.version;
+      if (entry === active) button.setAttribute('aria-current', 'true');
+      if (entry === archive[0]) {
+        const badge = document.createElement('small');
+        badge.textContent = 'Последняя';
+        button.append(badge);
+      }
+      button.addEventListener('click', () => {
+        showEntry(entry);
+        picker.open = false;
+        summary.focus({ preventScroll: true });
+        changelog.scrollTop = 0;
       });
+      row.append(button);
+      return row;
+    });
+    list.replaceChildren(...rows);
+    count.textContent = pages ? `${page + 1} / ${pages} · всего ${matches.length}` : 'Ничего не найдено';
+    prev.disabled = page === 0;
+    next.disabled = page + 1 >= pages;
+  }
+  search.addEventListener('input', () => { page = 0; renderHistory(); });
+  prev.addEventListener('click', () => {
+    page--; renderHistory();
+    if (prev.disabled) (next.disabled ? search : next).focus();
+  });
+  next.addEventListener('click', () => {
+    page++; renderHistory();
+    if (next.disabled) (prev.disabled ? search : prev).focus();
+  });
+  picker.addEventListener('toggle', () => {
+    if (!picker.open) return;
+    search.value = '';
+    page = Math.max(0, Math.floor(archive.indexOf(active) / pageSize));
+    renderHistory();
+  });
+  id('updates').disabled = !archive.length;
+  id('updates').addEventListener('click', e => {
+    if (!archive.length) return;
+    if (!active) showEntry(archive[0]);
+    picker.open = false;
+    changelog.scrollTop = 0;
+    notes.open(e.currentTarget);
+  });
+  action.addEventListener('click', e => {
+    e.preventDefault();
+    if (!active || !releases.has(active.version)) return;
+    selectMod(active.version);
+    notes.close(() => {
+      id('release').scrollIntoView({ block: 'center', behavior: reduce.matches ? 'instant' : 'smooth' });
+      (download.hasAttribute('href') ? download : id('mod')).focus({ preventScroll: true });
     });
   });
 })();
